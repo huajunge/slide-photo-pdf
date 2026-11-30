@@ -4,7 +4,7 @@
 
 Automatically detect, rectify, and export angled conference slide photos into a clean **PDF** or a **vertically stitched long image** — running **100% locally in your browser**.
 
-> **Original project demo (does not include this repository’s fixes):** [https://ideafang.github.io/slide-photo-pdf/](https://ideafang.github.io/slide-photo-pdf/)
+> **Live app:** [https://huajunge.github.io/slide-photo-pdf/](https://huajunge.github.io/slide-photo-pdf/)
 >
 > **Privacy:** Photos never leave your device. Decoding, border detection, perspective rectification, and PDF/image export all run locally in the browser. Once the page and libraries finish loading, it continues to work offline.
 

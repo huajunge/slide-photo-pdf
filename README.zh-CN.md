@@ -4,7 +4,7 @@
 
 把会场里拍斜的幻灯片照片自动找边、拉正，按顺序导出为一份 **PDF** 或**上下拼接长图** —— **全程在本地浏览器运行，照片绝不上传**。
 
-> **原项目演示（不含本仓库的修复）：** [https://ideafang.github.io/slide-photo-pdf/](https://ideafang.github.io/slide-photo-pdf/)
+> **在线使用（本仓库更新版）：** [https://huajunge.github.io/slide-photo-pdf/](https://huajunge.github.io/slide-photo-pdf/)
 >
 > **隐私说明：** 照片不会离开你的设备。图像解码、自动找边、透视拉正以及 PDF / 长图生成全部在当前浏览器中完成；页面和识别库加载完成后，断网也能继续使用。
 
