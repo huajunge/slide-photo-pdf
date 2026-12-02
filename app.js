@@ -393,8 +393,14 @@ function render() {
   state.pages.forEach((page, index) => list.appendChild(card(page, index)));
   $("export-bar").hidden = state.pages.length === 0;
   $("order-bar").hidden = state.pages.length < 2;
-  $("count").textContent = state.pages.length ? `共 ${state.pages.length} 页，按当前上下顺序装订。` : "";
+  updateExportSummary();
 }
+
+function updateExportSummary() {
+  const order = $("pdf-order").value === "forward" ? "正序（第一张在前）" : "倒序（最后一张在前）";
+  $("count").textContent = state.pages.length ? `共 ${state.pages.length} 页，PDF 按${order}导出。` : "";
+}
+$("pdf-order").addEventListener("change", updateExportSummary);
 
 function card(page, index) {
   const node = document.createElement("article");
@@ -403,7 +409,7 @@ function card(page, index) {
   head.className = "card-head";
   const name = document.createElement("div");
   name.className = "name";
-  name.textContent = `第 ${index + 1} 页 · ${page.name}`;
+  name.textContent = `图片 ${index + 1} · ${page.name}`;
   const tools = document.createElement("div");
   tools.className = "tools";
   tools.append(
@@ -461,7 +467,7 @@ function reversePages() {
   if (state.pages.length < 2) return;
   state.pages.reverse();
   render();
-  $("status").textContent = "已翻转全部页面。若相册是新的在前，现在就是按拍摄先后排列。";
+  $("status").textContent = "已翻转图片列表。PDF 页序以底部的正序／倒序选项为准。";
 }
 $("reverse").addEventListener("click", reversePages);
 
@@ -804,6 +810,7 @@ function setExportDisabled(disabled) {
   $("export").disabled = disabled;
   $("export-long").disabled = disabled;
   $("clear").disabled = disabled;
+  $("pdf-order").disabled = disabled;
 }
 
 function deliverDownload(blob, filename, kind, extraNote) {
@@ -868,15 +875,17 @@ function stitchPages(canvases, maxArea, maxHeight) {
 $("export").addEventListener("click", async () => {
   if (!state.pages.length) return;
   const filename = pdfName();
+  const pages = state.pages.slice();
+  if ($("pdf-order").value !== "forward") pages.reverse();
   setExportDisabled(true);
   showBusy("正在生成 PDF", filename);
   setLamp("compute", "正在计算");
   await paintFrame();
   try {
     const encoded = [];
-    for (let i = 0; i < state.pages.length; i++) {
-      const page = state.pages[i];
-      showBusy(`正在生成第 ${i + 1} / ${state.pages.length} 页`, page.name);
+    for (let i = 0; i < pages.length; i++) {
+      const page = pages[i];
+      showBusy(`正在生成第 ${i + 1} / ${pages.length} 页`, page.name);
       await paintFrame();
       const full = await warpFullCanvas(page, settings().width);
       encoded.push({

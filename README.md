@@ -20,7 +20,7 @@ Conference slide photos taken from the audience are usually skewed, and a speake
 - **Broad format support**: Supports JPEG, PNG, WEBP, BMP, and HEIC with no hard page-count limit (actual capacity depends on device memory).
 - **Interactive corner & edge editing**: Drag individual corner dots, or drag edge midpoints to shift an entire side while a magnifier follows your pointer.
 - **Batch framing & output controls**: Adjust box tightness globally (±6% around auto-detection), choose aspect ratio (`16:9`, `4:3`, `16:10`, `3:2`, or detected edge lengths), and select export width (`1280`, `1920`, or `2560`).
-- **Flexible export**: Download a single **PDF** or a **vertically stitched long JPEG** (with automatic canvas-size safety scaling on mobile), customize the filename (`会议PPT` by default), reverse page order for newest-first phone albums, or clear all photos for the next batch.
+- **Flexible export**: Download a single **PDF** or a **vertically stitched long JPEG** (with automatic canvas-size safety scaling on mobile), export PDFs in reverse list order by default (last image first), or switch to forward order (first image first) with the PDF order selector. Long images follow the current list order. Customize the filename (`会议PPT` by default), reverse the image list, or clear all photos for the next batch.
 - **Day & night themes + status light**: Toggle between day and night mode at the top right; the status lamp indicates loading (red), reading (blue), computing (purple), and ready (green).
 
 ## Run locally

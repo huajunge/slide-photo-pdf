@@ -585,6 +585,7 @@
     .order-bar button { width: 100%; }
     #loupe { width: 180px; height: 180px; }
     .footer-bar { align-items: stretch; }
+    .footer-bar > .field { width: 100%; }
     .export-actions { width: 100%; }
     .export-actions button { width: 100%; min-height: 46px; }
     .name-row { width: 100%; }
@@ -694,8 +695,8 @@
     <button type="button" id="retry-load" hidden>重新加载识别库</button>
   </section>
   <div class="order-bar" id="order-bar" hidden>
-    <p>上面的先后就是 PDF 页序。电脑多半按时间正序选，手机相册多半新的在前。</p>
-    <button type="button" id="reverse">翻转顺序</button>
+    <p>可调整下方图片列表；PDF 页序在底部选择，默认倒序。</p>
+    <button type="button" id="reverse">翻转图片列表</button>
   </div>
   <section class="pages" id="pages"></section>
   <section class="panel footer-bar" id="export-bar" hidden>
@@ -703,6 +704,14 @@
       <span class="title">导出文件名</span>
       <span class="name-row"><input id="pdf-name" type="text" value="会议PPT" maxlength="80" aria-label="导出文件名"><span>.pdf / .jpg</span></span>
       <span class="help" id="count"></span>
+    </label>
+    <label class="field">
+      <span class="title">PDF 页序</span>
+      <select id="pdf-order" aria-label="PDF 页序" aria-describedby="pdf-order-help">
+        <option value="reverse" selected>倒序（最后一张在前）</option>
+        <option value="forward">正序（第一张在前）</option>
+      </select>
+      <span class="help" id="pdf-order-help">以当前图片列表为准；长图按列表顺序拼接。</span>
     </label>
     <div class="export-actions">
       <button class="primary" id="export" type="button">下载 PDF</button>
